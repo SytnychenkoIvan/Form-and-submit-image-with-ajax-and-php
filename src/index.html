@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+@@include('html/_head.htm',{
+"title":"Form Validation"
+})
+
+<body>
+	<div class="wrapper">
+		@@include('html/_header.htm',{})
+		<main class="page">
+			<div class="form">
+				<form action="files/sendmail/sendmail.php" method="POST" data-ajax id="form" class="form__body">
+					<h1 class="form__titel">Відправка данних на пошту</h1>
+					<div class="form__item">
+						<label for="formName" class="form__label">Ім'я*</label>
+						<input data-error="Введіть Ваше Ім'я" data-required="text" id="formName" type="text" name="name"
+							class="form__input">
+					</div>
+					<div class="form__item">
+						<label for="formEmail" class="form__label">Email*</label>
+						<input data-error="Не вірно вказаний E-mail" data-required="email" id="formEmail" type="text"
+							name="email" class="form__input">
+					</div>
+					<div class="form__item">
+						<div class="form__label">Шульга чи правша</div>
+						<div class="options">
+							<div class="options__item">
+								<input type="radio" checked value="right" name="hand" id="formRightHanded"
+									class="options__input">
+								<label for="formRightHanded" class="options__label"><span>Правша</span></label>
+							</div>
+							<div class="options__item">
+								<input type="radio" value="left" name="hand" id="formLeftHanded" class="options__input">
+								<label for="formLeftHanded" class="options__label"><span>Шульга</span></label>
+							</div>
+						</div>
+					</div>
+					<div class="form__item">
+						<label for="formMessage" class="form__label">Повідомлення:</label>
+						<textarea id="formMessage" type="text" name="message" class="form__input"></textarea>
+					</div>
+					<div class="form__item">
+						<div class="form__label">Вік</div>
+						<select data-show-selected name="age" class="select">
+							<option value="від 18 до 25" selected>Від 18 до 25</option>
+							<option value="від 25 до 45">Від 25 до 45</option>
+							<option value="від 25">Від 45</option>
+						</select>
+					</div>
+					<div class="form__item">
+						<div class="form__label">Завнтажити файл</div>
+						<div class="file">
+							<div class="file__item">
+								<input id="formImage" accept=".gif, .jpeg, .png" type="file" name="image" class="file__input">
+								<div class="file__button">Обрати</div>
+							</div>
+							<div id="formPreview" class="file__preview"></div>
+						</div>
+					</div>
+					<div class="form__item">
+						<div class="checkbox">
+							<input data-required data-error="Надайте згоду на обробку данних" id="formAgreement" checked
+								type="checkbox" name="agreement" class="checkbox__input">
+							<label for="formAgreement" class="checkbox__label"><span>"Натискаючи кнопку, я надаю згоду на
+									обробку,
+									зберігання та використання моїх персональних даних відповідно до Політики
+									конфіденційності".</span></label>
+						</div>
+					</div>
+					<button type="submit" class="form__button">Відправити</button>
+				</form>
+			</div>
+		</main>
+		@@include('html/_footer.htm',{})
+	</div>
+	@@include('html/_js.htm',{})
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+//====================================================================================================
+.page {
+}
+.form * {
+	outline: none;
+}
+.form {
+	max-width: 550px;
+	margin: 0 auto;
+	color: #fff;
+	padding: 30px 0;
+		// .form__body
+
+		&__body {
+			position: relative;
+			&::after{
+				content: "";
+				position: absolute;
+				width: 100%;
+				height: 100%;
+				top: 0;
+				left: 0;
+				background: rgba(51, 51, 51, 0.9) url('@img/loading.gif') center 50% no-repeat;
+				opacity: 0;
+				visibility: hidden;
+				transition: all 0.3s ease 0s;
+			}
+		}
+		._sending{
+			&::after{
+				opacity: 1;
+				visibility: visible;
+			}
+		}
+
+		// .form__titel
+
+		&__titel {
+			font-size: 40px;
+			font-weight: 700;
+			margin-bottom: 30px;
+		}
+
+		// .form__item
+
+		&__item {
+				margin-bottom: 20px;
+		}
+
+		// .form__label
+
+		&__label {
+			font-size: 18px;
+			display: block;
+			margin-bottom: 20px;
+		}
+
+		// .form__input
+
+		&__input {
+			height: 50px;
+			padding: 0px 20px;
+			border-radius: 5px;
+			width: 100%;
+			font-size: 18px;
+			transition: all 0.3s ease 0s;
+			&:focus{
+				box-shadow: 0 0 15px #8ccc9a;
+			}
+		}
+		textarea{
+			min-height: 120px;
+				resize: vertical;
+				padding: 20px;
+		}
+		// .form__button
+
+		&__button {
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 60px;
+			background-color: #8ccc9a;
+			color: #fff;
+			font-size: rem(18);
+			text-transform: uppercase;
+			letter-spacing: 2px;
+			font-weight: 700;
+			cursor: pointer;
+			border-radius: 20px;
+			box-shadow: 0 5px 0 #1c221d;
+			transition: background-color 0.3s ease 0s;
+			position: relative;
+			top: 0;
+			@media (any-hover: hover){
+				&:hover{
+					background-color: #5b8363;
+				}
+			}
+			&:active{
+				top: 3px;
+				box-shadow: 0 2px 0 #1c221d;
+			}
+		}
+}
+.options {
+		padding-top: 10px;
+		// .options__item
+
+		&__item {
+			margin-bottom: 10px;
+		}
+
+		// .options__input
+
+		&__input {
+			display: none;
+			&:checked + .options__label::after {
+            transform: scale(1);
+         }
+		}
+
+		// .options__label
+
+		&__label {
+			display: inline-flex;
+			font-size: 16px;
+			line-height: 140%;
+			align-items: center;
+			position: relative;
+			cursor: pointer;
+			&::before{
+				content: "";
+			align-self: flex-start;
+			flex: 0 0 24px;
+			height: 24px;
+			background-color: #fff;
+			border-radius: 50%;
+			margin-right: 10px;
+			}
+			&::after{
+			transition: transform 0.3s ease 0s;
+			content: "";
+			position: absolute;
+			width: 16px;
+			height: 16px;
+			top: 4px;
+			left: 4px;
+			background-color: #8ccc9a;
+			border-radius: 50%;
+			transform: scale(0);
+			}
+		}
+}
+.file {
+
+		// .file__item
+
+		&__item {
+			position: relative;
+		}
+
+		// .file__input
+
+		&__input {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+			opacity: 0;
+			font-size: rem(0);
+			cursor: pointer;
+		}
+
+		// .file__button
+
+		&__button {
+			display: inline-flex;
+			min-height: 40px;
+			border-radius: 30px;
+			justify-content: center;
+			align-items: center;
+			background-color: #89429e;
+			padding: 0px 20px;
+		}
+
+		// .file__preview
+
+		&__preview {
+			display: inline-block;
+			max-width: 100px;
+			padding-top: 10px;
+			img{
+				width: 100%;
+			}
+		}
+}
+.checkbox {
+
+		// .checkbox__input
+
+		&__input {
+			display: none;
+			&:checked + .checkbox__label::after {
+            transform: scale(1);
+         }
+		}
+
+		// .checkbox__label
+
+		&__label {
+			font-size: rem(16);
+			line-height: 140%;
+			display: inline-flex;
+			align-items: center;
+			position: relative;
+			cursor: pointer;
+			&::before{
+				content: "";
+				align-self: flex-start;
+				flex: 0 0 24px;
+				height: 24px;
+				background-color: #fff;
+				border-radius: 4px;
+				margin-right: 10px;
+			}
+			&::after{
+				transition: transform 0.3s ease 0s;
+				content: "";
+				position: absolute;
+				width: 16px;
+				height: 16px;
+				top: 4px;
+				left: 4px;
+				background-color: #8ccc9a;
+				border-radius: 4px;
+				transform: scale(0);
+			}
+		}
+}
+
+.checkbox._form-error .checkbox__label::before{
+			box-shadow: 0 0 15px 0 red;
+		}
+//====================================================================================================
